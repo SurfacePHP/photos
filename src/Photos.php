@@ -10,6 +10,20 @@ use Surface\Nsh;
 
 final class Photos
 {
+    /** Open the system image picker without requesting full library access. */
+    public static function pick(
+        Closure $then,
+        int $limit = 1,
+        ?int $maxDimension = null,
+        ?float $quality = null,
+    ): string {
+        if ($limit < 1 || $limit > 2_147_483_647) {
+            throw new InvalidArgumentException('Expected a positive selection limit.');
+        }
+        self::validateImageOptions($maxDimension, $quality);
+        return Nsh::call('Picker.pickImages', [compact('limit', 'maxDimension', 'quality')], $then);
+    }
+
     public static function access(Closure $then): string
     {
         return Nsh::call('Photos.access', then: $then);
@@ -41,17 +55,22 @@ final class Photos
         ?float $quality = null,
         bool $picked = false,
     ): string {
+        self::validateImageOptions($maxDimension, $quality);
+        return Nsh::call(
+            $picked ? 'Photos.loadPicked' : 'Photos.load',
+            [$id, compact('maxDimension', 'quality')],
+            $then,
+        );
+    }
+
+    private static function validateImageOptions(?int $maxDimension, ?float $quality): void
+    {
         if ($maxDimension !== null) {
             self::validateDimension($maxDimension);
         }
         if ($quality !== null && (!is_finite($quality) || $quality < 0 || $quality > 1)) {
             throw new InvalidArgumentException('Quality must be between 0 and 1.');
         }
-        return Nsh::call(
-            $picked ? 'Photos.loadPicked' : 'Photos.load',
-            [$id, compact('maxDimension', 'quality')],
-            $then,
-        );
     }
 
     private static function validateDimension(int $size): void

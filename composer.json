@@ -15,7 +15,8 @@
     "extra": {
         "surfacephp": {
             "features": [
-                "photos"
+                "photos",
+                "files"
             ]
         }
     }
