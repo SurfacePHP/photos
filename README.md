@@ -5,6 +5,10 @@
 <p align="center"><strong>Choose images from the system picker or browse the photo library.</strong></p>
 
 <p align="center">
+  <a href="https://packagist.org/packages/surfacephp/photos"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/photos?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
   <a href="src/Photos.php">PHP API</a> ·
